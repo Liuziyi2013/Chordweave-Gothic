@@ -2,9 +2,12 @@ Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Noto is a trademark of Google Inc.
 
-Chordweave / 织弦黑体 is a Modified Version: the Latin, Greek, Cyrillic and
-symbol glyphs come from Inter, the Han glyphs come from Noto Sans SC. The
-modification merges the two and rebuilds a single variable weight axis.
+Chordweave / 织弦黑体 (four cuts: Chordweave superset, Chordweave SC,
+Chordweave TC, Chordweave JP) is a Modified Version: the Latin, Greek,
+Cyrillic and symbol glyphs come from Inter; the Han glyphs come from
+Noto Sans SC (superset and SC cuts), Noto Sans TC (TC cut) and
+Noto Sans JP (JP cut). The modification merges the sources and rebuilds a
+single variable weight axis.
 The modification itself is copyright the Chordweave contributors and is
 released under the same license.
 

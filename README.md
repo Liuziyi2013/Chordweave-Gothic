@@ -1,35 +1,61 @@
 # Chordweave · 织弦黑体
 
-**One variable font, one weight axis, Latin and Han that finally breathe together.**
-Inter for the Latin, Noto Sans SC (Source Han Sans lineage) for the Han, merged and rebuilt as a real variable font with a single `wght` axis from 100 to 900.
+**Four variable fonts, one weight axis, Latin and Han that finally breathe together.**
+Inter for the Latin, Noto Sans SC / TC / JP (Source Han Sans lineage) for the Han, merged and rebuilt as real variable fonts with a single `wght` axis from 100 to 900.
 
-![Chordweave weight sample](docs/Chordweave-VF-sample.png)
+| 文件 / File | 家族 / Family | 汉字底 / Han source | 怎么写 / Glyph standard | 体积 / Size |
+| --- | --- | --- | --- | --- |
+| [`fonts/Chordweave-VF.ttf`](fonts/Chordweave-VF.ttf) | `Chordweave` / 织弦黑体 | Noto Sans SC（SC → TC → JP 补缺） | 简体优先的超集，繁日字的写法不做区分 | **27,423,248 B** (26.2 MB) |
+| [`fonts/ChordweaveSC-VF.ttf`](fonts/ChordweaveSC-VF.ttf) | `Chordweave` / 织弦黑体 | Noto Sans SC | 简体标准（= v1.101 原文件，二进制未动） | **18,374,928 B** (17.5 MB) |
+| [`fonts/ChordweaveTC-VF.ttf`](fonts/ChordweaveTC-VF.ttf) | `Chordweave TC` / 织弦黑体 繁体 | Noto Sans TC | 台湾标准繁体 | **13,454,488 B** (12.8 MB) |
+| [`fonts/ChordweaveJP-VF.ttf`](fonts/ChordweaveJP-VF.ttf) | `Chordweave JP` / 织弦黑体 日文 | Noto Sans JP | 日文标准（含全套假名） | **15,335,056 B** (14.6 MB) |
 
-- **Family**: `Chordweave` / `织弦黑体`
-- **File**: [`fonts/Chordweave-VF.ttf`](fonts/Chordweave-VF.ttf) · 17.5 MB · TrueType (`glyf` + `gvar`)
-- **PostScript name**: `ChordweaveVF`
-- **Version**: 1.101 (repository/docs); the font binary itself is still `1.100` — no glyph was touched in 1.101, see [CHANGELOG](CHANGELOG.md)
-- **Axes**: `wght` 100–900 (default 400), 9 named instances, no other axes
-- **License**: SIL Open Font License 1.1
+四份都是单一 `wght` 轴 100–900、默认 400、九个命名实例（中英双语）、`STAT` 齐全、`glyf` + `gvar`（无 CFF2）、UPM 2048。
 
-[English](#english) · [简体中文](#简体中文)
+![Chordweave superset sample](docs/Chordweave-superset-sample.png)
+
+## 四份怎么选
+
+- **只排简体中文** → `Chordweave-VF.ttf`（超集，字符最多）或 `ChordweaveSC-VF.ttf`（体积小 9 MB，字符集正好是简体常用范围）。两个文件同族名、同 PS 名，**只能装一个**。
+- **要排繁体中文** → `ChordweaveTC-VF.ttf`。Big5 常用 5,401 字全中，`裡臺灣們個這麼說來時開關後髮乾鬥麗龍龜鬱` 全是台湾标准写法。
+- **要排日文** → `ChordweaveJP-VF.ttf`。JIS X 0208 汉字 6,356 字全中，平假名 / 片假名 / ー / ゝゞヽヾ / ㇰ–ㇿ 共 204 个全中，假名字形与日文版一致。
+- **简繁日混排、就想要一份不掉字** → 超集。代价见下。
+
+### 局限（直说）
+
+- **超集（以及简体版）的繁体和日文会沿用简体写法。** 一个码位只能挂一个字形，所以超集里 Big5 常用的 3,185 / 5,401 字（59.0%）、JIS 汉字的 5,621 / 6,356 字（88.4%）是简体轮廓。扫一眼能看出来（`骨` 的框内开口方向、`直` 的竖、`今` 的末笔），**不适合当纯繁体或纯日文字体交付**。超集只解决「有没有字」。
+- **TC / JP 版是独立家族**，与简体版并列安装、各自单独选字，不能靠一个字族名自动切换写法。
+- **三份都不含丝韩文**，也没有竖排 `vert`、比例标点 `palt`/`halt`、地区字形 `locl`；汉字之间无额外字距。
+- 三份都没有斜体，`opsz` 轴已丢弃（固定在 14）。
+- 共同缺的 14 个码位：`U+2E9A`、`U+2EF4–U+2EFF`（部首补充，三份源都没有）、`U+2252 ≒`。
+
+完整核查（含 96 px 逐字字形差异统计、fontTools 原始输出）见 [`docs/日文与繁体覆盖核查.md`](docs/日文与繁体覆盖核查.md)。
+
+## 四份样张
+
+| 简体 SC | 繁体 TC |
+| --- | --- |
+| ![SC](docs/Chordweave-sc-sample.png) | ![TC](docs/Chordweave-tc-sample.png) |
+
+| 日文 JP | 超集 |
+| --- | --- |
+| ![JP](docs/Chordweave-jp-sample.png) | ![Superset](docs/Chordweave-superset-sample.png) |
 
 ## 仓库内容 / Repo layout
 
 | 路径 / Path | 说明 / What |
 | --- | --- |
-| `fonts/Chordweave-VF.ttf` | 成品可变字体，17.5 MB · the shipping variable font |
-| `docs/Chordweave-VF-sample.png` | 100/400/700/900 四档对比样张 · weight sample |
+| `fonts/*.ttf` | 四份成品可变字体 · the four shipping variable fonts |
+| `docs/Chordweave-*-sample.png` | 四份样张 · per-variant weight samples |
 | `docs/preview.html` | 带字重滑杆的网页预览 · live weight-slider demo |
-| `data/chordweave-unicodes.txt` | 精确字符集，11,823 个码位 · exact charset |
-| `data/tgf-8105.txt` | 《通用规范汉字表》8,105 字码位表 · TGF codepoint table |
-| `docs/字符覆盖核查.md` | 逐码位覆盖核查报告 · coverage audit |
-| `scripts/build.py` | 从源字体重建的完整脚本 · full rebuild script |
-| `scripts/check.py` | 成品自检 · sanity checks |
-| `scripts/coverage.py` | 字符覆盖核查（目标 / 源 / 成品三方比对）· coverage audit script |
-| `LICENSES/` | Inter 与 Noto Sans SC 的上游授权全文 · upstream OFL texts |
-| `CHANGELOG.md` | 版本历史，含改名记录 · changelog incl. the rename |
-| `发布到GitHub.md` | 发布步骤说明（中文）· publishing guide (Chinese) |
+| `docs/日文与繁体覆盖核查.md` | 假名 / JIS / Big5 覆盖与字形差异核查 · kana, JIS and Big5 audit |
+| `docs/字符覆盖核查.md` | 简体字符集逐码位核查（SC 版）· codepoint audit for the SC build |
+| `data/chordweave-unicodes.txt` | 简体版字符集，11,823 个码位 · SC charset |
+| `data/tgf-8105.txt` | 《通用规范汉字表》8,105 字码位表 · TGF table |
+| `scripts/build.py` | 从源字体重建的完整脚本 · rebuild script |
+| `scripts/check.py` · `scripts/coverage.py` | 成品自检与覆盖核查 · sanity checks and coverage audit |
+| `LICENSES/` | Inter、Noto Sans SC/TC/JP 的上游授权全文 · upstream OFL texts |
+| `CHANGELOG.md` | 版本历史 · changelog |
 
 预览页需要本地起一个静态服务（`file://` 下字体多半加载不出来）：
 
@@ -44,74 +70,77 @@ python3 -m http.server 8000
 
 ### What it is
 
-Chordweave is a CJK + Latin variable typeface built by merging two variable sources:
+Chordweave is a CJK + Latin variable typeface family built by merging variable sources:
 
 | Script | Source | Version |
 | --- | --- | --- |
 | Latin, Greek, Cyrillic, symbols | [Inter](https://github.com/rsms/inter) Variable (`InterVariable.ttf`) | 4.001 (git-9221beed3) |
-| Han, CJK punctuation | [Noto Sans SC](https://github.com/notofonts/noto-cjk) Variable (`NotoSansSC[wght].ttf`) | 2.004-H2 |
+| Han (superset, SC) | [Noto Sans SC](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
+| Han (traditional) | [Noto Sans TC](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
+| Han (Japanese) | [Noto Sans JP](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
 
-Both sources are variable fonts themselves. Nine static masters (100, 200, … 900) were generated from each, merged weight by weight, and then rebuilt into a single variable font with `fontTools.varLib`. The result is a genuine variable font: the weight slider drives outlines, not a switch between static instances.
+Nine masters (100, 200, … 900) are instantiated from each source, merged weight by weight, and rebuilt into a variable font with `fontTools.varLib`. The weight slider drives outlines, not a switch between static instances.
 
-Typical use: UI and body text where Chinese and Latin sit in the same line at any weight, from hairline headings to heavy posters, all from one ~17.5 MB file.
+### Which file to pick
 
-### Relationship to Sarasa Gothic
+- **Simplified Chinese only**: `Chordweave-VF.ttf` (superset) or `ChordweaveSC-VF.ttf` (9 MB smaller, SC charset only). Both carry the same family and PostScript name, so install one, not both.
+- **Traditional Chinese**: `ChordweaveTC-VF.ttf`. Taiwan standard glyphs, all 5,401 common Big5 characters.
+- **Japanese**: `ChordweaveJP-VF.ttf`. All 6,356 JIS X 0208 Han characters and 204 kana, with Japanese glyph shapes.
+- **Mixed SC/TC/JP without dropped characters**: the superset, with the caveat below.
 
-**Chordweave is not a variable version of Sarasa Gothic.** It is an independent rebuild that happens to use the same kind of pairing. No Sarasa file, glyph outline, name table, or build artifact was used.
+### The one caveat that matters
 
-For the record, Sarasa Gothic's Latin is **Inter** only in Sarasa Gothic and Sarasa UI; the monospaced branches (**Sarasa Mono, Term, Fixed**) use **Iosevka**. Upstream has never shipped a variable-weight Sarasa. So Chordweave is closer to "the variable axis Sarasa never had", built from the two upstream variable fonts directly.
+A codepoint can only map to one glyph, so in the superset (and in the v1.101 SC build) traditional and Japanese text renders with **simplified shapes**: 3,185 of 5,401 common Big5 characters (59.0%) and 5,621 of 6,356 JIS characters (88.4%) differ from the TC/JP sources. The superset solves *presence*, not *shape*. For publication-grade traditional or Japanese typography use the TC / JP cuts.
 
 ### Character coverage
 
-- **8,230 Han ideographs** — 7,957 in the URO, 77 in Ext-A, 36 in Ext-B, 44 in Ext-C, 8 in Ext-D, 108 in Ext-E — plus the 3 marks 々 〇 〻 (8,233 faces in total). That is exactly the union of 《通用规范汉字表》 (Table of General Standard Chinese Characters, 8,105 characters) and GB2312 (6,763 Han, 7,445 codepoints with symbols): 8,912 codepoints all present, **0 missing**. The source is Noto Sans SC Variable 2.004 (`NotoSansSC[wght].ttf`, cmap 30,890 codepoints) and every one of the 8,105 TGF characters has a non-empty outline in the shipped font. Verify any time with `python3 scripts/coverage.py`; the full audit is in [`docs/字符覆盖核查.md`](docs/字符覆盖核查.md).
-- **CJK punctuation and fullwidth forms**: U+3000–303F, U+FE10–FE19, U+FE30–FE4F, U+FF00–FFEF, plus box drawing U+2500–257F.
-- **Latin, Greek, Cyrillic, arrows, math and symbols**: Inter's full set (2,852 codepoints), including `cv01`–`cv14` character variants.
-- **Duplicate codepoints** (681 of them, mostly ASCII and Western punctuation) always take the **Inter** glyph, so Latin keeps Inter's metrics and kerning.
-- Total: **11,823 codepoints**, with both `cmap` format 4 and format 12 (the extension-B characters need the latter).
-- Simplified Chinese only: no Traditional-only characters and no Japanese layout support. Noto Sans SC brings 170 kana along; they are not a supported Japanese set.
+| File | Codepoints in `cmap` | Han / kana target | Missing | Glyphs |
+| --- | --- | --- | --- | --- |
+| Superset | 15,329 | SC ∪ TC ∪ JP | 0 | 16,214 |
+| SC | 11,823 | TGF 8,105 ∪ GB2312 (8,912 codepoints) | 0 | 11,908 |
+| TC | 8,977 | 5,853 (Big5 common 5,401 + 常用國字標準字體表) | 0 | 8,978 |
+| JP | 10,150 | 7,211 (JIS X 0208 6,879 + kana 204 + radicals) | 0 | 10,323 |
 
-Exact charset: [`data/chordweave-unicodes.txt`](data/chordweave-unicodes.txt) (one `U+XXXX` per line, exported from the shipping cmap).
-
-### Known limitations
-
-- **`opsz` is gone**, pinned at 14. There is no Display optical size for poster-scale headlines; Inter's optical sizing axis was dropped during the merge.
-- **No italic.** Neither source has a real Han italic, so no oblique was faked.
-- **The CJK side has no OpenType layout tables.** No vertical `vert`, no proportional punctuation `palt`/`halt`, no `locl` regional variants. Inter's `GSUB`/`GPOS` are kept, so Latin kerning is intact; there is no extra kerning between Han characters.
-- **No missing TGF characters.** An earlier draft of this document claimed 16 rare characters were absent from the source font; that was a counting error and is retracted. All 8,105 characters are covered — see [`docs/字符覆盖核查.md`](docs/字符覆盖核查.md).
-- **Han hinting was stripped** (Inter never had hinting). Windows GDI may look slightly soft at small sizes; a `gasp` table asks for grayscale antialiasing instead.
+Shared limits: 14 codepoints absent from every Noto source (`U+2E9A`, `U+2EF4–U+2EFF`, `U+2252 ≒`); no Hangul; no italic; `opsz` dropped.
 
 ### Install
 
-- **Windows**: double-click the TTF, then *Install*. The family appears as `Chordweave` (Chinese systems show 织弦黑体) with a 100–900 weight slider.
-- **macOS**: double-click and add it in Font Book. Family `Chordweave`, weights Thin…Black.
-- **Linux**: copy to `~/.local/share/fonts/` and run `fc-cache -fv`; verify with `fc-list | grep -i chordweave`.
-- **Android**: import through a font manager or your ROM's font settings.
+- **Windows**: double-click the TTF and choose *Install*. TC and JP appear as separate families (`Chordweave TC`, `Chordweave JP`).
+- **macOS**: add in Font Book.
+- **Linux**: copy to `~/.local/share/fonts/` and run `fc-cache -fv`; check with `fc-list | grep -i chordweave`.
+- **Android**: import with a font manager or your ROM's font settings.
 
 ### Web usage
 
 ```css
 @font-face {
-  font-family: "Chordweave";
-  src: url("/fonts/Chordweave-VF.ttf") format("truetype-variations");
+  font-family: "Chordweave TC";
+  src: url("/fonts/ChordweaveTC-VF.ttf") format("truetype-variations");
   font-weight: 100 900;   /* required: declare the whole range or the axis is ignored */
-  font-style: normal;
   font-display: swap;
 }
 
-body {
-  font-family: "Chordweave", "织弦黑体", system-ui, sans-serif;
-}
-
-h1 { font-weight: 700; }   /* no second file needed */
+body:lang(zh-Hant) { font-family: "Chordweave TC", system-ui, sans-serif; }
+body:lang(zh-Hans) { font-family: "Chordweave", system-ui, sans-serif; }
 ```
 
-For production, compress to WOFF2 (about 7–8 MB):
+For production, compress to WOFF2 first:
 
 ```bash
-python3 -m fontTools.ttLib.woff2 compress fonts/Chordweave-VF.ttf
+python3 -m fontTools.ttLib.woff2 compress fonts/ChordweaveTC-VF.ttf
 ```
 
-Converted WOFF2 files are build output and are gitignored; attach them to a release instead of committing them.
+### Variable-axis accuracy
+
+Instantiating each font at `wght=700` and comparing every outline point against the m700 master used to build it (UPM 2048):
+
+| File | Max deviation | Glyphs over 0.8 units |
+| --- | --- | --- |
+| Superset | 0.508 | 0 |
+| TC | 0.507 | 0 |
+| JP | 0.507 | 0 |
+
+The three new builds are produced with `varLib.build(optimize=False)`; the default gvar optimisation rounded intermediate deltas and had pushed the worst glyph to 1.464 units. The 0.8 threshold was not relaxed.
 
 ### Build from source
 
@@ -122,37 +151,19 @@ python3 -m venv .venv && . .venv/bin/activate    # Windows: .venv\Scripts\activa
 pip install -r requirements.txt
 
 python3 scripts/build.py            # download → masters → merge → varLib → name/STAT → fonts/
-python3 scripts/check.py            # read the result back and print a report
-python3 scripts/coverage.py         # target vs source vs product, codepoint by codepoint
+python3 scripts/check.py            # read the result back
+python3 scripts/coverage.py         # codepoint-by-codepoint audit
 ```
 
-`build.py` is re-runnable and parameterised:
-
-```bash
-python3 scripts/build.py --help
-python3 scripts/build.py --charset data/chordweave-unicodes.txt --out fonts/Chordweave-VF.ttf
-python3 scripts/build.py --weights 100,400,900 --keep-build   # quick 3-master experiment
-```
-
-Pipeline, in order:
-
-1. **Download** `InterVariable.ttf` (4.001) and `NotoSansSC[wght].ttf` (2.004) into `build/src/`, cached between runs. `--source-dir` points at a local folder instead.
-2. **Subset Noto** to the charset, keep `wght` + `gvar`, drop hinting and the CJK layout tables (`GSUB`/`GPOS`/`GDEF`/`BASE`/`vhea`/`vmtx`), then scale UPM 1000 → 2048 so both sources share one em grid.
-3. **Instance** both sources at 100/200/…/900. Inter's `opsz` is pinned at 14 first, then dropped.
-4. **Merge** each weight with `fontTools.merge` → `build/masters/m100.ttf` … `m900.ttf`. Every master ends up with the same 11,908 glyphs in the same order, which `varLib` requires.
-5. **Rebuild** with `varLib.build` over a generated designspace with nine sources on one `wght` axis → 100–900, default 400.
-6. **Rewrite metadata**: bilingual `name` table, nine `fvar` instances, a `STAT` table with the weight axis and named values, `OS/2` (`usWeightClass` 400, `fsSelection` REGULAR, vendor `CHWV`), `head.macStyle = 0`, and a `gasp` table.
-7. **Write** `fonts/Chordweave-VF.ttf`. Size breakdown: `gvar` ≈ 14.4 MB, `glyf` ≈ 2.8 MB, the rest is tables.
-
-The full build takes roughly ten to twenty minutes and several GB of scratch space; `--keep-build` keeps the masters for inspection. `scripts/check.py` prints the axis, instances, name fields, glyph count and scans for retired names, and exits non-zero if any old name survives.
+The TC and JP cuts use the same pipeline with `NotoSansTC[wght].ttf` / `NotoSansJP[wght].ttf` as the Han source and their own charset files; `varLib.build(optimize=False)` keeps the 700 instantiation within 0.51 units of the master.
 
 ### License
 
 - Inter: SIL OFL 1.1, Copyright 2016 The Inter Project Authors.
-- Noto Sans SC / Source Han Sans: SIL OFL 1.1, Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'. Noto is a trademark of Google.
-- **This font is a Modified Version** of both and is released under SIL OFL 1.1 as well. The full upstream license texts are kept verbatim in [`LICENSES/LICENSE-Inter.txt`](LICENSES/LICENSE-Inter.txt) and [`LICENSES/LICENSE-Noto-Sans-SC.txt`](LICENSES/LICENSE-Noto-Sans-SC.txt); the repository-wide [`LICENSE`](LICENSE) carries the same OFL 1.1 text.
-- Per OFL's Reserved Font Name clause, the modified version is renamed **Chordweave / 织弦黑体** and does not use the reserved name 'Source'. All upstream copyright notices are retained unchanged in the `name` table (IDs 0 and 13) and in `LICENSE`.
-- **The font files may not be sold on their own.** They can be bundled, embedded and redistributed with software, and any derivative must stay under OFL 1.1.
+- Noto Sans SC / TC / JP (Source Han Sans lineage): SIL OFL 1.1, Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'. Noto is a trademark of Google.
+- **These fonts are Modified Versions** and are released under SIL OFL 1.1. Upstream license texts are kept verbatim in [`LICENSES/`](LICENSES): `LICENSE-Inter.txt`, `LICENSE-Noto-Sans-SC.txt`, `LICENSE-Noto-Sans-TC.txt`, `LICENSE-Noto-Sans-JP.txt`.
+- Per OFL's Reserved Font Name clause the modified versions are renamed **Chordweave / 织弦黑体**, **Chordweave TC / 织弦黑体 繁体**, **Chordweave JP / 织弦黑体 日文**, and do not use the reserved name 'Source'. Upstream copyright notices are retained unchanged in the `name` table (IDs 0 and 13) and in `LICENSE`.
+- **The font files may not be sold on their own.** They can be bundled, embedded and redistributed with software; derivatives must stay under OFL 1.1.
 - Not affiliated with, endorsed by, or sponsored by the Inter project, Google, or Adobe.
 
 ---
@@ -161,46 +172,36 @@ The full build takes roughly ten to twenty minutes and several GB of scratch spa
 
 ### 这是什么
 
-织弦黑体（Chordweave）是一款中英混排的可变字体，由两个可变源字体合并重建而来：
+织弦黑体（Chordweave）是一组中英混排的可变字体，由多个可变源字体合并重建而来：
 
 | 用途 | 源字体 | 版本 |
 | --- | --- | --- |
-| 拉丁、希腊、西里尔、符号 | [Inter](https://github.com/rsms/inter) Variable（`InterVariable.ttf`） | 4.001 (git-9221beed3) |
-| 汉字、中文标点 | [Noto Sans SC](https://github.com/notofonts/noto-cjk) Variable（`NotoSansSC[wght].ttf`，与思源黑体同源） | 2.004-H2 |
+| 拉丁、希腊、西里尔、符号 | [Inter](https://github.com/rsms/inter) Variable | 4.001 |
+| 汉字（简体 / 超集） | [Noto Sans SC](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
+| 汉字（繁体） | [Noto Sans TC](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
+| 汉字（日文） | [Noto Sans JP](https://github.com/notofonts/noto-cjk) Variable | 2.004 |
 
-两个源本身就是可变字体。各取九档静态母版（100、200……900），逐档合并后用 `fontTools.varLib` 重建成一个只有 `wght` 轴（100–900）的可变字体。它是真正的可变字体：拖动字重滑杆会连续驱动轮廓，不是几个静态字重之间的切换。
-
-适用场景：中英同行的界面和正文，从极细的标题到极粗的海报，一个约 17.5 MB 的文件全部搞定。
-
-### 与更纱黑体的关系
-
-**织弦黑体不是更纱黑体的可变版**，而是独立重制，只是恰好沿用了同一种搭配思路。整个项目没有使用更纱黑体的任何文件、字形轮廓、名称表或构建产物。
-
-顺带澄清一个常见误解：更纱黑体里西文用 **Inter** 的只有 **Sarasa Gothic** 和 **Sarasa UI**；等宽的 **Sarasa Mono / Term / Fixed** 用的是 **Iosevka**。上游从未发布过可变字重的更纱黑体。所以织弦黑体更准确的说法是「更纱黑体从未有过的可变轴」，直接由两个上游可变字体合成。
+每个源各取九档静态母版（100、200……900），逐档合并后用 `fontTools.varLib` 重建成只有 `wght` 轴（100–900）的可变字体。拖动字重滑杆会连续驱动轮廓，不是静态字重之间的切换。
 
 ### 字符覆盖
 
-- **汉字 8,230 个**：基本区 7,957、扩展 A 区 77、扩展 B 区 36、扩展 C 区 44、扩展 D 区 8、扩展 E 区 108，另含 々 〇 〻 三个记号（合计 8,233 个字面）。这正是《通用规范汉字表》（8,105 字）与 GB2312（6,763 汉字，含符号共 7,445 码位）的并集：8,912 个码位**全部命中，缺 0**。源字体是 Noto Sans SC 可变版 2.004（`NotoSansSC[wght].ttf`，cmap 30,890 个码位），通规那 8,105 个字在成品里每个都有非空轮廓。随时可用 `python3 scripts/coverage.py` 复核，完整核查见 [`docs/字符覆盖核查.md`](docs/字符覆盖核查.md)。
-- **中文标点与全角符号**：U+3000–303F、U+FE10–FE19、U+FE30–FE4F、U+FF00–FFEF，另加制表符 U+2500–257F。
-- **拉丁、希腊、西里尔、箭头、数学符号**：Inter 全量字符集（2,852 个码位），含 `cv01`–`cv14` 字符变体。
-- **重复码位**（681 个，主要是 ASCII 和西文标点）一律取 **Inter** 的字形，保证西文的步进和字距与 Inter 一致。
-- 合计 **11,823 个码位**，`cmap` 同时有 format 4 与 format 12（扩展 B 区汉字靠后者）。
-- 仅简体覆盖，不含繁体专用字，也没有日文排版支持；随 Noto 源带入 170 个假名，但不构成日文字符集。
+| 文件 | `cmap` 码位 | 汉字 / 假名目标 | 缺 | 字形数 |
+| --- | --- | --- | --- | --- |
+| 超集 | 15,329 | 简 ∪ 繁 ∪ 日 | 0 | 16,214 |
+| 简体 | 11,823 | 通规 8,105 ∪ GB2312（8,912 码位） | 0 | 11,908 |
+| 繁体 | 8,977 | 5,853（Big5 常用 5,401 + 常用國字標準字體表） | 0 | 8,978 |
+| 日文 | 10,150 | 7,211（JIS X 0208 6,879 + 假名 204 + 部首） | 0 | 10,323 |
 
-精确字符表见 [`data/chordweave-unicodes.txt`](data/chordweave-unicodes.txt)（每行一个 `U+XXXX`，由成品 cmap 导出）。
-
-### 已知局限
-
-- **`opsz` 轴已丢弃**，固定在 14。想要海报级大字的 Inter Display 光学尺寸就没有了。
-- **没有斜体**。两个源里都没有真正的汉字斜体，也没有用倾斜来伪造。
-- **中文侧没有 OpenType 排版表**：没有竖排 `vert`，没有 `palt` / `halt` 比例标点，也没有 `locl` 地区变体。Inter 的 `GSUB` / `GPOS` 保留，西文字距正常；汉字之间没有额外字距（汉字本来就等宽，影响很小）。
-- **没有缺字。** 早先版本文档里写的「源字体缺 16 个罕见字」是统计错误，已撤回：通规 8,105 字一个不缺，扩展 B 区那 36 字也全在，详见 [`docs/字符覆盖核查.md`](docs/字符覆盖核查.md)。
-- **汉字去掉了 hinting**（Inter 本来也没有），Windows GDI 下小字号可能略软，字体里写了 `gasp` 让系统走灰度抗锯齿。
+- 假名：平假名 86、片假名 90、ー、ゝゞヽヾ、ㇰ–ㇿ，共 204 个全中；与日文版逐字光栅比对只有 1 个形状不同。
+- 繁体：Big5 常用 5,401 全中，19 个典型繁体字（裡臺灣們個這麼說來時開關後髮乾鬥麗龍龜鬱）全在。
+- 日文：JIS X 0208 汉字 6,356 全中。
+- 共同缺 14 个码位：`U+2E9A`、`U+2EF4–U+2EFF`、`U+2252 ≒`。
+- 不含韩文；无斜体；`opsz` 已丢弃。
 
 ### 安装
 
-- **Windows**：双击 TTF 后点「安装」，字体列表里是 `Chordweave`（中文系统显示「织弦黑体」），字重 100–900 连续可调。
-- **macOS**：双击用「字体册」安装，族名 `Chordweave`，字重下拉是 Thin…Black。
+- **Windows**：双击 TTF 后点「安装」。TC / JP 以独立家族出现（`Chordweave TC`、`Chordweave JP`）。
+- **macOS**：双击用「字体册」安装。
 - **Linux**：放进 `~/.local/share/fonts/`，执行 `fc-cache -fv`，用 `fc-list | grep -i chordweave` 确认。
 - **Android**：用字体管理器导入，或走系统的字体设置。
 
@@ -208,66 +209,30 @@ The full build takes roughly ten to twenty minutes and several GB of scratch spa
 
 ```css
 @font-face {
-  font-family: "Chordweave";
-  src: url("/fonts/Chordweave-VF.ttf") format("truetype-variations");
+  font-family: "Chordweave TC";
+  src: url("/fonts/ChordweaveTC-VF.ttf") format("truetype-variations");
   font-weight: 100 900;   /* 关键：声明整个区间，浏览器才会用可变轴 */
-  font-style: normal;
   font-display: swap;
-}
-
-body {
-  font-family: "Chordweave", "织弦黑体", system-ui, sans-serif;
 }
 
 h1 { font-weight: 700; }   /* 直接写字重，不用再加载别的文件 */
 ```
 
-上线前建议转成 WOFF2（约 7–8 MB）：
+上线前建议转成 WOFF2：
 
 ```bash
-python3 -m fontTools.ttLib.woff2 compress fonts/Chordweave-VF.ttf
+python3 -m fontTools.ttLib.woff2 compress fonts/ChordweaveTC-VF.ttf
 ```
 
-WOFF2 属于构建产物，已在 `.gitignore` 里；需要分发就挂到 Release，别提交进仓库。
+### 与更纱黑体的关系
 
-### 从源码构建
-
-需要 Python 3.9+、`fonttools`（在 4.69.1 上验证）、转 WOFF2 时另需 `brotli`。
-
-```bash
-python3 -m venv .venv && . .venv/bin/activate    # Windows 用 .venv\Scripts\activate
-pip install -r requirements.txt
-
-python3 scripts/build.py            # 下载 → 母版 → 合并 → varLib → 名称/STAT → fonts/
-python3 scripts/check.py            # 读回成品，打印自检报告
-python3 scripts/coverage.py         # 目标 / 源 / 成品三方逐码位核查
-```
-
-`build.py` 可重复运行，参数可改：
-
-```bash
-python3 scripts/build.py --help
-python3 scripts/build.py --charset data/chordweave-unicodes.txt --out fonts/Chordweave-VF.ttf
-python3 scripts/build.py --weights 100,400,900 --keep-build   # 三档快速试验
-```
-
-构建流程：
-
-1. **下载** `InterVariable.ttf`（4.001）与 `NotoSansSC[wght].ttf`（2.004）到 `build/src/`，已有就复用；也可以 `--source-dir` 指向本地目录。
-2. **子集化 Noto**：按字符表裁剪，保留 `wght` 与 `gvar`，去掉 hinting 和中文侧排版表（`GSUB`/`GPOS`/`GDEF`/`BASE`/`vhea`/`vmtx`），再把 UPM 从 1000 放大到 2048，与 Inter 共用同一 em 网格。
-3. **实例化**两个源，各出 100/200/…/900 九档；Inter 先把 `opsz` 固定在 14，随后丢弃该轴。
-4. **合并**：每档用 `fontTools.merge` 合成一个静态母版，得到 `build/masters/m100.ttf` … `m900.ttf`，各 11,908 字形、字形顺序完全一致（`varLib` 的硬性要求）。
-5. **重建**：生成只含 `wght` 轴的 designspace（九档母版，默认 400），用 `varLib.build` 输出 100–900 的可变字体。
-6. **重写元数据**：双语 `name` 表、九个 `fvar` 实例、`STAT`（字重轴与九个命名值）、`OS/2`（`usWeightClass` 400、`fsSelection` REGULAR、厂商码 `CHWV`）、`head.macStyle = 0`，并写入 `gasp`。
-7. **输出** `fonts/Chordweave-VF.ttf`。体积构成：`gvar` 约 14.4 MB，`glyf` 约 2.8 MB，其余是表结构。
-
-完整构建大约十几分钟，需要几个 GB 临时空间；加 `--keep-build` 可保留母版用于比对。`scripts/check.py` 会打印轴与范围、实例名、name 关键字段、字形数量，并扫描旧名，发现残留会以非零状态退出。
+**织弦黑体不是更纱黑体的可变版**，而是独立重制，只是恰好沿用了同一种搭配思路。整个项目没有使用更纱黑体的任何文件、字形轮廓、名称表或构建产物。更纱黑体里西文用 Inter 的只有 Sarasa Gothic 与 Sarasa UI（等宽支系用 Iosevka），上游从未发布可变字重的更纱黑体。
 
 ### 授权
 
 - Inter：SIL OFL 1.1，Copyright 2016 The Inter Project Authors。
-- Noto Sans SC / 思源黑体：SIL OFL 1.1，Copyright 2014-2021 Adobe，保留字体名 'Source'；Noto 是 Google 的商标。
-- **本字体是两者的修改版**，同样以 SIL OFL 1.1 发布。两份上游授权全文原样保存在 [`LICENSES/LICENSE-Inter.txt`](LICENSES/LICENSE-Inter.txt) 与 [`LICENSES/LICENSE-Noto-Sans-SC.txt`](LICENSES/LICENSE-Noto-Sans-SC.txt)，仓库级 [`LICENSE`](LICENSE) 也是同一份 OFL 1.1 全文。
-- 按 OFL 的保留字体名条款，修改版改名为 **Chordweave / 织弦黑体**，未沿用 'Source' 等保留名。所有上游版权声明原样保留在字体 `name` 表（ID 0、13）与 `LICENSE` 中。
+- Noto Sans SC / TC / JP（思源黑体同源）：SIL OFL 1.1，Copyright 2014-2021 Adobe，保留字体名 'Source'；Noto 是 Google 的商标。
+- **本字体是以上源字体的修改版**，同样以 SIL OFL 1.1 发布。四份上游授权全文原样保存在 [`LICENSES/`](LICENSES)：`LICENSE-Inter.txt`、`LICENSE-Noto-Sans-SC.txt`、`LICENSE-Noto-Sans-TC.txt`、`LICENSE-Noto-Sans-JP.txt`。
+- 按 OFL 的保留字体名条款，修改版改名为 **Chordweave / 织弦黑体**、**Chordweave TC / 织弦黑体 繁体**、**Chordweave JP / 织弦黑体 日文**，未沿用 'Source' 等保留名。所有上游版权声明原样保留在字体 `name` 表（ID 0、13）与 `LICENSE` 中。
 - **不得单独售卖字体文件**；可以随软件打包、嵌入和再分发，衍生物必须继续使用 OFL 1.1。
 - 与 Inter 项目、Google、Adobe 均无隶属或背书关系。
