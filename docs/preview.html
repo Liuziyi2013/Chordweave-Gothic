@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chordweave / 织弦黑体 · 字重预览</title>
+<style>
+  @font-face {
+    font-family: "Chordweave";
+    src: url("../fonts/Chordweave-VF.ttf") format("truetype-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --ink: #14161a;
+    --paper: #f7f4ee;
+    --muted: #6b6f76;
+    --line: #ddd6c9;
+    --axis: 400;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 48px 24px 64px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Chordweave", system-ui, sans-serif;
+  }
+
+  main { max-width: 960px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: var(--axis);
+    letter-spacing: -0.01em;
+  }
+
+  h1 small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  a { color: inherit; }
+
+  .controls {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .control { display: flex; align-items: center; gap: 10px; }
+
+  label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  input[type="range"] { width: 220px; accent-color: var(--ink); }
+
+  output {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    min-width: 3.2em;
+  }
+
+  .samples { padding-top: 26px; display: grid; gap: 26px; }
+
+  .samples p {
+    margin: 0;
+    font-weight: var(--axis);
+    line-height: 1.35;
+  }
+
+  .display { font-size: clamp(30px, 6vw, 58px); }
+  .body { font-size: clamp(16px, 2.2vw, 20px); line-height: 1.65; max-width: 40em; }
+  .small { font-size: 14px; color: #3a3d43; }
+
+  .meta {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  code { font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Chordweave<small>织弦黑体</small></h1>
+    <div id="stamp" style="font-size:14px;color:var(--muted)">wght 100–900 · 单一可变轴</div>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="weight">字重</label>
+      <input id="weight" type="range" min="100" max="900" step="10" value="400">
+      <output id="weightOut">400</output>
+    </div>
+    <div class="control">
+      <label for="size">字号</label>
+      <input id="size" type="range" min="14" max="72" step="1" value="20">
+      <output id="sizeOut">20 px</output>
+    </div>
+  </section>
+
+  <section class="samples">
+    <p class="display" id="display">织弦黑体，一个文件走完九档字重。</p>
+    <p class="body" id="body">
+      The quick brown fox jumps over the lazy dog — 而中文与英文在同一行里，
+      字重、重心与灰度都应该看起来像同一个人的字。Chordweave 由 Inter 4.001
+      与 Noto Sans SC 2.004 合并重制，保留 Inter 的西文字距与 Noto 的汉字骨架。
+    </p>
+    <p class="small" id="small">
+      小字号检查：界面文案、表格数字 0123456789、标点「，。！？」——汉字去掉了 hinting，靠灰度抗锯齿撑住。
+    </p>
+  </section>
+
+  <p class="meta">
+    字体文件 <code>fonts/Chordweave-VF.ttf</code> · 单一 <code>wght</code> 轴 · SIL OFL 1.1
+  </p>
+</main>
+
+<script>
+  const axis = document.documentElement.style;
+  const weight = document.getElementById("weight");
+  const weightOut = document.getElementById("weightOut");
+  const size = document.getElementById("size");
+  const sizeOut = document.getElementById("sizeOut");
+
+  function applyWeight() {
+    const value = weight.value;
+    axis.setProperty("--axis", value);
+    weightOut.textContent = value;
+  }
+
+  function applySize() {
+    const value = size.value;
+    document.getElementById("body").style.fontSize = value + "px";
+    document.getElementById("display").style.fontSize = Math.round(value * 2.4) + "px";
+    sizeOut.textContent = value + " px";
+  }
+
+  weight.addEventListener("input", applyWeight);
+  size.addEventListener("input", applySize);
+  applyWeight();
+  applySize();
+</script>
+</body>
+</html>

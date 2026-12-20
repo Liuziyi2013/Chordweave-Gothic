@@ -1,0 +1,21 @@
+# 构建产物
+build/
+dist/
+masters/
+
+# 字体中间格式：需要的话从 TTF 重新压，不要提交
+*.woff2
+*.woff
+*.otf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 打包 / 日志 / 系统垃圾
+*.zip
+*.log
+.DS_Store
+Thumbs.db
