@@ -14,6 +14,55 @@ Inter for the Latin, Noto Sans SC / TC / JP (Source Han Sans lineage) for the Ha
 
 ![Chordweave superset sample](docs/Chordweave-superset-sample.png)
 
+## v1.300：七档静态字重 + 可变版
+
+四个家族（超集 Chordweave、Chordweave SC、Chordweave TC、Chordweave JP）现在每个都提供 **7 个静态字重 + 1 个可变版**：
+
+| 字重 | usWeightClass | 文件后缀 |
+| --- | --- | --- |
+| Thin 极细 | 100 | `-Thin.ttf` |
+| ExtraLight | 200 | `-ExtraLight.ttf` |
+| Light | 300 | `-Light.ttf` |
+| Regular | 400 | `-Regular.ttf` |
+| Medium | 500 | `-Medium.ttf` |
+| Bold | 700 | `-Bold.ttf` |
+| Black 极粗 | 900 | `-Black.ttf` |
+
+可变版保持单一 `wght` 轴 **100–900**，默认 400，与静态档一一对应。
+
+对照更纱黑体（Sarasa Gothic）：它也是「多个命名字重 + 可变版」的发布形态。本版采用上述 7 档，并按需求明确补上极细 Thin 100 与极粗 Black 900，不是只改名称，100 与 900 都是从可变母版真实实例化出来的轮廓。
+
+### 静态版已去重叠，修复 WPS 渐变空心
+
+v1.200 及更早版本保留了 Noto 源字形的重叠轮廓（横和竖是两条独立的框）。正常非零环绕填充看不出来，但 **WPS 给文字上渐变时会换填充规则，交叠处就被镂空**；描边、阴影、布尔运算、激光切割也会踩同一个坑。
+
+v1.300 的 **全部 28 个静态实例**都用 pathops `removeOverlaps` 合并了相交轮廓，并做了去重叠后的幂等复查与逐字重墨水面积检查。
+
+**可变版保留原始轮廓**：去重叠会改变各母版的点数与点序，破坏 `gvar` 插值对齐，目前没有安全的逐母版对齐方案，所以可变版不做这件事，以免交付插值散架的字体。**要在 WPS 里用渐变，请装静态版。**
+
+### 下载
+
+每个家族一个压缩包，内含 7 个静态字重；可变版单独提供。
+
+| 家族 | 静态字重包 | 可变版 |
+| --- | --- | --- |
+| 超集 Chordweave | `Chordweave-static-v1.300.zip` | `Chordweave-VF.ttf` |
+| 简体 SC | `ChordweaveSC-static-v1.300.zip` | `ChordweaveSC-VF.ttf` |
+| 繁体 TC | `ChordweaveTC-static-v1.300.zip` | `ChordweaveTC-VF.ttf` |
+| 日文 JP | `ChordweaveJP-static-v1.300.zip` | `ChordweaveJP-VF.ttf` |
+
+文件命名示例：超集 `Chordweave-Thin.ttf`，简体 `ChordweaveSC-Black.ttf`，繁体 `ChordweaveTC-Medium.ttf`，日文 `ChordweaveJP-Light.ttf`。
+
+**静态版与可变版不要同家族混装**：两者家族名相同，同时安装会让部分应用的字体列表和字重匹配变乱。要用可变就装可变，要用 WPS 渐变就装该家族的 7 个静态。
+
+### 安装后怎么选字重
+
+支持完整字重列表的应用（WPS、Word、Photoshop、Figma、CSS）里直接选 Thin / Black 等名称；CSS 用 `font-weight: 100` 到 `900`。只支持「常规 / 加粗」两档的老应用会按 legacy 家族名显示成 `Chordweave Thin`、`Chordweave Light` 这样的独立条目，这是正常的 legacy 命名回退。
+
+字形覆盖与简繁日写法局限与 v1.200 相同，见下方说明和 `docs/日文与繁体覆盖核查.md`。
+
+---
+
 ## 四份怎么选
 
 - **只排简体中文** → `Chordweave-VF.ttf`（超集，字符最多）或 `ChordweaveSC-VF.ttf`（体积小 9 MB，字符集正好是简体常用范围）。两个文件同族名、同 PS 名，**只能装一个**。
